@@ -35,11 +35,11 @@ class _ProductListState extends State<ProductList> {
   void _loadProducts() async {
     try {
       final res = await _fetchProductUsecase();
-      if (res.$2 == null) {
+      if (res?.$2 == null) {
         if (mounted) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text('Error: ${res.$1}')));
+          ).showSnackBar(SnackBar(content: Text('Error: ${res?.$1}')));
         }
         setState(() {
           _isLoading = false;
@@ -76,6 +76,8 @@ class _ProductListState extends State<ProductList> {
           title: product.title,
           price: product.price,
           rating: product.rating,
+          imageUrl: product.imageUrl,
+          subtitle: product.subtitle
         );
       },
     );
