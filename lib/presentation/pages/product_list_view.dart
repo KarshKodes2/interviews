@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:interview/fetch_product_usecase.dart';
-import 'package:interview/mock_api_service.dart';
-import 'package:interview/product_item_widget.dart';
-import 'package:interview/utils.dart';
-import 'product_model.dart';
-import 'api_service.dart';
+import 'package:interview/domain/usecases/fetch_product_usecase.dart';
+import 'package:interview/data/services/mock_api_service.dart';
+import 'package:interview/presentation/widgets/product_item_widget.dart';
+import 'package:interview/core/utils/utils.dart';
+import 'package:interview/data/models/product_model.dart';
+import 'package:interview/data/services/api_service.dart';
 
 class ProductList extends StatefulWidget {
   const ProductList({super.key, required this.environment});
@@ -15,21 +15,21 @@ class ProductList extends StatefulWidget {
 }
 
 class _ProductListState extends State<ProductList> {
-  final List<Product> _products = [];
-  final bool _isLoading = true;
-  final String? _error = null;
+  List<Product> _products = [];
+  bool _isLoading = true;
+  String? _error = null;
 
   late final FetchProductUsecase _fetchProductUsecase = FetchProductUsecase(
     productService:
         widget.environment == Environment.development
-            ? MockApiService
-            : ApiService,
+            ? MockApiService()
+            : ApiService(),
   );
 
   @override
   void initState() {
     super.initState();
-    _loadProducts;
+    _loadProducts();
   }
 
   void _loadProducts() async {
@@ -47,9 +47,11 @@ class _ProductListState extends State<ProductList> {
         });
         return;
       }
-      _error = null;
-      _products = res.$2 ?? [];
-      _isLoading = false;
+      setState(() {
+        _error = null;
+        _products = res.$2 ?? [];
+        _isLoading = false;
+      });
       
     } catch (e) {
       setState(() {
@@ -69,7 +71,7 @@ class _ProductListState extends State<ProductList> {
       return const Center(child: Text('No products found.'));
     }
     return ListView.builder(
-      itemCount: _products,
+      itemCount: _products.length,
       itemBuilder: (context, index) {
         final product = _products[index];
         return ProductTile(

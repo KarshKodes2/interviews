@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:interview/utils.dart';
-import '/product_list_view.dart';
+import 'package:interview/core/utils/utils.dart';
+import 'package:interview/presentation/pages/product_list_view.dart';
 
 void commonMain(Environment environment) {
   runApp(MyApp(env: environment));
@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(primarySwatch: Colors.deepPurple),
       home: Scaffold(
         appBar: AppBar(title: Text('Products')),
-        body: ProductList(),
+        body: ProductList(environment: env),
       ),
     );
   }

@@ -1,7 +1,7 @@
 
-import 'package:interview/api_service_interface.dart';
-import 'package:interview/product_model.dart';
-import 'package:interview/utils.dart';
+import 'package:interview/domain/repositories/api_service_interface.dart';
+import 'package:interview/data/models/product_model.dart';
+import 'package:interview/core/utils/utils.dart';
 
 class FetchProductUsecase {
   FetchProductUsecase({required this.productService});

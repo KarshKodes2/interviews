@@ -1,17 +1,17 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
-import 'package:interview/api_service_interface.dart';
-import 'package:interview/product_model.dart';
+import 'package:interview/domain/repositories/api_service_interface.dart';
+import 'package:interview/data/models/product_model.dart';
 
 class MockApiService implements ProductService {
 
-  final String _mockDataFile = 'assets/mock_data.dart'; 
+  final String _mockDataFile = 'assets/mock_data.json'; 
 
   @override
   Future<List<Product>> fetchProducts() async {
     final jsonString = await rootBundle.loadString(_mockDataFile);
     final jsonList = json.decode(jsonString);
-    return (jsonList as List).map((json) => Product.fromJson(json));
+    return (jsonList as List).map((json) => Product.fromJson(json)).toList();
   }
 }
